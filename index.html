@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คำไหนเขียนถูก?</title>
+
+  <!-- ฟอนต์ (เปลี่ยนได้ตามใจ) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Firebase (v8) -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+</head>
+<body>
+
+<div class="game-frame">
+
+  <!-- START SCREEN -->
+  <section id="screen-start" class="screen active">
+    <div>
+      <div class="card">
+        <p class="usage-text" id="usage-count">
+          จำนวนผู้เล่นทั้งหมด: - คน
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-area">
+      <button class="btn" id="btn-start">เริ่มเกม</button>
+    </div>
+
+  </section>
+
+  <!-- READY / COUNTDOWN SCREEN -->
+  <section id="screen-ready" class="screen">
+    <div>
+        <div class="countdown-number" id="countdown-number">3</div>
+      </div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="screen-quiz" class="screen">
+    <div>
+
+      <div class="question-number" id="question-number">1</div>
+
+      <div class="question-image">
+        <img id="question-image" src="" alt="question image">
+      </div>
+
+      <div class="choice-area">
+        <button class="choice-btn" id="choice-0"></button>
+        <button class="choice-btn" id="choice-1"></button>
+      </div>
+    </div>
+
+    <div class="footer-area">
+      <p id="progress-text">ข้อที่ 1 จาก 10</p>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="screen-result" class="screen">
+    <div>
+      <div class="card">
+        <p class="title-main">สรุปคะแนน</p>
+        <p class="score-text">คะแนนของคุณคือ</p>
+        <div class="score-box" id="final-score">0/10</div>
+
+        <div class="result-card">
+          <table>
+            <thead>
+            <tr>
+              <th class="col-wrong">คำที่เขียนผิด</th>
+              <th class="col-correct">คำที่เขียนถูก</th>
+            </tr>
+            </thead>
+            <tbody id="wrong-table-body">
+            <!-- แสดงคำตอบที่ผิด -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-area">
+      <button class="btn btn-secondary" id="btn-restart">เริ่มใหม่</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- JS ของเกม -->
+<script src="script.js"></script>
+</body>
+</html>
